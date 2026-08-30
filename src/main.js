@@ -20,7 +20,7 @@ function templateText(value) {
 function localizedReadTime(value) {
   const match = String(value).match(/^(\d+)\s+min\s+read$/i);
   if (!match || activeTemplateLocale === 'en') return value;
-  const units = { tr: 'dk okuma', de: 'Min. Lesezeit', fr: 'min de lecture' };
+  const units = { tr: 'dk okuma', de: 'Min. Lesezeit', fr: 'min de lecture', zh: '分钟阅读' };
   return `${match[1]} ${units[activeTemplateLocale] || 'min'}`;
 }
 
@@ -30,6 +30,7 @@ function localizedTheatreVisual() {
     tr: ['Osmanlı', 'Cepheleri'],
     de: ['Osmanische', 'Fronten'],
     fr: ['Fronts', 'ottomans'],
+    zh: ['奥斯曼', '前线'],
   };
   return labels[activeTemplateLocale] || labels.en;
 }
@@ -40,6 +41,7 @@ function localizedDeployTitle() {
     tr: ['KONUŞLANMADAN', 'ÖNCE'],
     de: ['VOR DEM', 'EINSATZ'],
     fr: ['AVANT LE', 'DÉPLOIEMENT'],
+    zh: ['部署之前', '准备'],
   };
   return labels[activeTemplateLocale] || labels.en;
 }
@@ -96,12 +98,39 @@ const navHubItems = {
     { route: 'guides/classes-and-loadouts', label: 'Classes & Loadouts', description: 'Ten historic roles, squad utility and first loadout decisions.' },
     { route: 'guides/expedition-mode', label: 'Expedition Mode', description: 'Sectors, capture-then-secure objectives and push momentum.' },
     { route: 'guides/weapons-and-progression', label: 'Weapons & Progression', description: '50+ authentic weapons and equipment, read by role and terrain.' },
+    { route: 'guides/performance-optimization', label: 'Performance & Optimization', description: 'Keep Gallipoli smooth on mid-range PCs.' },
+    { route: 'guides/controls-and-aiming', label: 'Controls & Aiming', description: 'Sway, suppression and smart spawning.' },
+    { route: 'guides/class-officer', label: 'Officer', description: 'Lead the squad and call strikes.' },
+    { route: 'guides/class-rifleman', label: 'Rifleman', description: 'The backbone of the line.' },
+    { route: 'guides/class-light-machine-gunner', label: 'Light Machine Gunner', description: 'Mobile suppression, British only.' },
+    { route: 'guides/class-heavy-machine-gunner', label: 'Heavy Machine Gunner', description: 'Emplaced fire that locks lanes.' },
+    { route: 'guides/class-sniper', label: 'Sniper', description: 'Long-range target removal.' },
+    { route: 'guides/class-engineer', label: 'Engineer', description: 'Build cover and sabotage.' },
+    { route: 'guides/class-stretcher-bearer', label: 'Stretcher Bearer', description: 'Revive and keep the squad alive.' },
+    { route: 'guides/class-ammo-bearer', label: 'Ammo Bearer', description: 'Keep the squad supplied.' },
+    { route: 'guides/class-bomber', label: 'Bomber', description: 'Clear trenches with explosives.' },
+    { route: 'guides/class-spotter', label: 'Spotter', description: 'Recon and mark for strikes.' },
+    { route: 'guides/map-anzac-cove', label: 'Anzac Cove', description: 'The dawn beach landing.' },
+    { route: 'guides/map-v-beach', label: 'V Beach', description: 'The pinned beach and River Clyde.' },
+    { route: 'guides/map-ctesiphon', label: 'Ctesiphon', description: 'Desert and out-of-town fight.' },
+    { route: 'guides/map-kut-al-amara', label: 'Kut al-Amara', description: 'Tight street fighting.' },
+    { route: 'guides/map-suez-canal', label: 'Suez Canal', description: 'An engineered front split by water.' },
   ],
   classes: [
     { route: 'classes', label: 'Classes Hub', description: 'A role-first starting point for squads, loadouts and utility.' },
     { route: 'guides/classes-and-loadouts', label: 'Classes & Loadouts', description: 'Ten historic roles and the gap your squad needs you to fill.' },
     { route: 'research/07-gallipoli-game-squads', label: 'Squads & Team Play', description: 'Coordination, role gaps and the language of a good push.' },
     { route: 'guides/weapons-and-progression', label: 'Weapons & Progression', description: 'Build equipment around the job and ground in front of you.' },
+    { route: 'guides/class-officer', label: 'Officer', description: 'Lead the squad and call strikes.' },
+    { route: 'guides/class-rifleman', label: 'Rifleman', description: 'The backbone of the line.' },
+    { route: 'guides/class-light-machine-gunner', label: 'Light Machine Gunner', description: 'Mobile suppression, British only.' },
+    { route: 'guides/class-heavy-machine-gunner', label: 'Heavy Machine Gunner', description: 'Emplaced fire that locks lanes.' },
+    { route: 'guides/class-sniper', label: 'Sniper', description: 'Long-range target removal.' },
+    { route: 'guides/class-engineer', label: 'Engineer', description: 'Build cover and sabotage.' },
+    { route: 'guides/class-stretcher-bearer', label: 'Stretcher Bearer', description: 'Revive and keep the squad alive.' },
+    { route: 'guides/class-ammo-bearer', label: 'Ammo Bearer', description: 'Keep the squad supplied.' },
+    { route: 'guides/class-bomber', label: 'Bomber', description: 'Clear trenches with explosives.' },
+    { route: 'guides/class-spotter', label: 'Spotter', description: 'Recon and mark for strikes.' },
   ],
   maps: [
     { route: 'maps', label: 'Maps Hub', description: 'A theatre-first index for beaches, desert and urban fronts.' },
@@ -114,6 +143,7 @@ const navHubItems = {
     { route: 'guides/beginner-guide', label: 'Quick Start Route', description: 'The first six decisions to make before joining the line.' },
     { route: 'guides/classes-and-loadouts', label: 'Class Picker', description: 'Choose a role by squad gap, terrain and objective pressure.' },
     { route: 'faq', label: 'FAQ', description: 'Common questions about the game, systems and platforms.' },
+    { route: 'guides/controls-and-aiming', label: 'Controls & Aiming', description: 'Sway, suppression and smart spawning.' },
   ],
   updates: [
     { route: 'updates', label: 'Updates Hub', description: 'Launch timing, delay status, price signals and community watch.' },
@@ -131,7 +161,7 @@ function hubDropdownTemplate(hub) {
 
 function languageMenuTemplate(locale = 'en') {
   const current = normalizeLocale(locale);
-  return `<div class="language-picker"><button class="language-btn" type="button" aria-label="Change language" aria-expanded="false">${current.toUpperCase()} <span>⌄</span></button><div class="language-menu" role="menu" aria-label="Language"><a data-language-link data-locale="en" href="${routeWithLocale('home', 'en')}" class="${current === 'en' ? 'active' : ''}" role="menuitem">EN <span>English</span></a><a data-language-link data-locale="tr" href="${routeWithLocale('home', 'tr')}" class="${current === 'tr' ? 'active' : ''}" role="menuitem">TR <span>Türkçe</span></a><a data-language-link data-locale="de" href="${routeWithLocale('home', 'de')}" class="${current === 'de' ? 'active' : ''}" role="menuitem">DE <span>Deutsch</span></a><a data-language-link data-locale="fr" href="${routeWithLocale('home', 'fr')}" class="${current === 'fr' ? 'active' : ''}" role="menuitem">FR <span>Français</span></a></div></div>`;
+  return `<div class="language-picker"><button class="language-btn" type="button" aria-label="Change language" aria-expanded="false">${current.toUpperCase()} <span>⌄</span></button><div class="language-menu" role="menu" aria-label="Language"><a data-language-link data-locale="en" href="${routeWithLocale('home', 'en')}" class="${current === 'en' ? 'active' : ''}" role="menuitem">EN <span>English</span></a><a data-language-link data-locale="tr" href="${routeWithLocale('home', 'tr')}" class="${current === 'tr' ? 'active' : ''}" role="menuitem">TR <span>Türkçe</span></a><a data-language-link data-locale="de" href="${routeWithLocale('home', 'de')}" class="${current === 'de' ? 'active' : ''}" role="menuitem">DE <span>Deutsch</span></a><a data-language-link data-locale="fr" href="${routeWithLocale('home', 'fr')}" class="${current === 'fr' ? 'active' : ''}" role="menuitem">FR <span>Français</span></a><a data-language-link data-locale="zh" href="${routeWithLocale('home', 'zh')}" class="${current === 'zh' ? 'active' : ''}" role="menuitem">ZH <span>中文</span></a></div></div>`;
 }
 
 function headerTemplate(active = 'overview', locale = 'en') {
@@ -140,7 +170,7 @@ function headerTemplate(active = 'overview', locale = 'en') {
 }
 
 function footerTemplate() {
-  const edition = { en: 'ENGLISH EDITION', tr: 'TÜRKÇE SÜRÜM', de: 'DEUTSCHE AUSGABE', fr: 'ÉDITION FRANÇAISE' }[activeTemplateLocale] || 'ENGLISH EDITION';
+  const edition = { en: 'ENGLISH EDITION', tr: 'TÜRKÇE SÜRÜM', de: 'DEUTSCHE AUSGABE', fr: 'ÉDITION FRANÇAISE', zh: '中文版' }[activeTemplateLocale] || 'ENGLISH EDITION';
   return `<footer class="site-footer content-width"><div class="footer-top"><a class="brand js-route" data-route="home" href="/">${logoTemplate()}<span class="brand-copy"><strong>GALLIPOLI</strong><small>FIELD MANUAL / WIKI</small></span></a><p>Independent fan-made guide site for Gallipoli — the fourth WW1 Game Series entry. Not affiliated with BlackMill Games.</p><div class="footer-links"><a href="https://www.ww1gameseries.com/gallipoli/" target="_blank" rel="noreferrer">${templateText('Official site')}</a><a href="https://store.steampowered.com/app/3065940/Gallipoli/" target="_blank" rel="noreferrer">Steam</a><a href="https://discord.com/invite/ww1gameseries" target="_blank" rel="noreferrer">Discord</a><a href="https://www.youtube.com/@WW1GameSeries" target="_blank" rel="noreferrer">YouTube</a><a href="https://steamcommunity.com/app/3065940" target="_blank" rel="noreferrer">${templateText('Community')}</a><a href="https://www.reddit.com/r/WW1GameSeries/" target="_blank" rel="noreferrer">Reddit</a></div></div><div class="footer-bottom"><span>© 2026 GALLIPOLI FIELD MANUAL</span><span>${templateText('PRE-RELEASE EDITION')}</span><span>${edition} <i></i></span></div></footer>`;
 }
 
@@ -332,12 +362,14 @@ const seoDescriptionSuffix = {
   tr: ' Güncel resmî ayrıntıları, oyuncu rehberlerini ve çıkış öncesi durumu okuyun.',
   de: ' Lies aktuelle offizielle Details, Spielerhilfen und den Stand vor der Veröffentlichung.',
   fr: ' Consultez les informations officielles, les guides et l’état de pré-sortie.',
+  zh: ' 阅读最新官方细节、玩家指引与发售前状态。',
 };
 
 const seoEditionSuffix = {
   tr: 'Türkçe sürüm',
   de: 'Deutsche Ausgabe',
   fr: 'édition française',
+  zh: '中文版',
 };
 
 function localizedSeoValue(route, value, locale, overrides) {

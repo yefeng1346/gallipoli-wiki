@@ -391,6 +391,1177 @@ export const hubPages = {
 };
 
 export const articlePages = {
+
+  "performance-optimization": {
+    "kind": "Guide",
+    "number": "08",
+    "title": "Performance & Optimization",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Performance",
+    "image": "/images/gallipoli-sector-desert.jpg",
+    "intro": "Practical settings to keep Gallipoli smooth on mid-range PCs, based on the confirmed Unity 6 build, sand-and-dust simulation and dynamic lighting that stress VRAM and single-core CPU.",
+    "facts": [
+      [
+        "Engine",
+        "Unity 6"
+      ],
+      [
+        "Stress",
+        "VRAM + single-core CPU"
+      ],
+      [
+        "Players",
+        "50 + bots"
+      ],
+      [
+        "First step",
+        "Exclusive Fullscreen"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "In-game settings",
+        "paragraphs": [
+          "Use Exclusive Fullscreen for the display mode so the OS compositor stays out of the render path.",
+          "Run at native resolution, but if your GPU has less than 4 GB of VRAM, drop to 1600x900 or 1280x720 first.",
+          "For upscaling, prefer FSR or XeSS at Quality or Balanced rather than letting the frame rate collapse.",
+          "Keep textures at Medium or Low on limited hardware; shadows at Low or off; particles at Low, since sandstorms and smoke are expensive; motion blur and depth of field off; anti-aliasing at FXAA or off."
+        ]
+      },
+      {
+        "heading": "Windows tuning",
+        "paragraphs": [
+          "Enable Game Mode so Windows prioritises the game process.",
+          "Set the power plan to High Performance.",
+          "Disable full-screen optimisations on the executable through compatibility settings.",
+          "Turn on Hardware-Accelerated GPU Scheduling so the GPU manages its own frame queue."
+        ]
+      },
+      {
+        "heading": "GPU driver settings",
+        "paragraphs": [
+          "NVIDIA: set Power Management Mode to Maximum Performance, Texture Filtering - Quality to High Performance, Threaded Optimisation to On, and Low Latency to On or Ultra.",
+          "AMD: enable Radeon Anti-Lag, Radeon Boost, and set Texture Filtering to Performance."
+        ]
+      },
+      {
+        "heading": "Steam launch options",
+        "paragraphs": [
+          "Add -high -maxMem=8192 -malloc=system -window-mode exclusive to the launch options for a small, predictable bump."
+        ],
+        "callout": "FIELD RULE / Gallipoli pairs Unity 6 with sand, dust and dynamic light, so VRAM and single-core CPU matter most once 50 players and bots are on the field."
+      }
+    ],
+    "related": [
+      "weapons-and-progression",
+      "beginner-guide",
+      "controls-and-aiming"
+    ]
+  },
+  "controls-and-aiming": {
+    "kind": "Guide",
+    "number": "09",
+    "title": "Controls & Aiming",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Controls",
+    "image": "/images/gallipoli-ps-beach.jpg",
+    "intro": "Why Gallipoli feels heavy, what the suppression chain does, and how to fight back with cover, crouch and smart spawning.",
+    "facts": [
+      [
+        "Feel",
+        "Heavy, realistic"
+      ],
+      [
+        "Chain",
+        "Suppress to panic to stun"
+      ],
+      [
+        "Spawn",
+        "Manual pick"
+      ],
+      [
+        "Fix",
+        "Bots + custom"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Weapon sway is intentional",
+        "paragraphs": [
+          "Weapons sway noticeably, especially when tired or under fire. Familiarity, stabilising perks, crouching and going prone all steady your aim.",
+          "Do not fire while sprinting. Plant, breathe, then shoot."
+        ],
+        "bullets": [
+          "Build weapon familiarity through play.",
+          "Use cover, crouch and prone to cut sway.",
+          "Let perks and attachments steady the shot."
+        ]
+      },
+      {
+        "heading": "The suppression chain",
+        "paragraphs": [
+          "Under fire you move through states: suppressed, then panicked, then stunned. The screen blurs, shakes, greys out, and reloads slow down.",
+          "The answer is to reach cover, not to win the duel. Break line of sight and let the state clear."
+        ],
+        "callout": "FIELD RULE / Suppression is a team tool. When you are suppressed, survive first, shoot second."
+      },
+      {
+        "heading": "Movement you should use",
+        "paragraphs": [
+          "Crouched and prone sprinting cross open ground without standing tall. Bayonet and melee charges finish trench fights.",
+          "After every death you pick your spawn point manually, so choose one near the active objective or your squad.",
+          "Use the ping system to mark enemies, routes and fallback positions for the whole squad."
+        ]
+      },
+      {
+        "heading": "Community complaints, read fairly",
+        "paragraphs": [
+          "Some players feel defenders are strong and sway is exaggerated. That is a design choice leaning toward realism and teamwork, not a bug.",
+          "Practice in bot or custom matches before judging the gunplay. The live build is the place to learn the feel."
+        ],
+        "callout": "IMPORTANT / Treat heavy handling as the game identity. Train it in bots, then bring it to the line."
+      }
+    ],
+    "related": [
+      "beginner-guide",
+      "weapons-and-progression",
+      "classes-and-loadouts"
+    ]
+  },
+  "class-officer": {
+    "kind": "Guide",
+    "number": "10",
+    "title": "Officer",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Battlefield role",
+    "image": "/images/gallipoli-weapon-detail.jpg",
+    "intro": "The Officer in Gallipoli: what the role does on the Ottoman Fronts, the loadout that fits, and where it helps the squad.",
+    "facts": [
+      [
+        "Role",
+        "Leadership + strikes"
+      ],
+      [
+        "Best with",
+        "Rifle + sidearm"
+      ],
+      [
+        "Squad type",
+        "Any"
+      ],
+      [
+        "New player",
+        "Medium"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Role on the battlefield",
+        "paragraphs": [
+          "The squad leader. The Officer buffs nearby teammates and calls in off-map aerial support that fits the squad type."
+        ]
+      },
+      {
+        "heading": "Best loadout",
+        "paragraphs": [
+          "Carries a service rifle and a sidearm. Lead from just behind the front, not in the open."
+        ]
+      },
+      {
+        "heading": "Squad fit",
+        "paragraphs": [
+          "Officers choose the support strike, so they anchor the push and mark choke points for the team."
+        ]
+      },
+      {
+        "heading": "Is it good for new players?",
+        "paragraphs": [
+          "Approachable once you stop hunting kills. New players do fine by staying near the squad and calling strikes on request."
+        ]
+      },
+      {
+        "heading": "Field tips",
+        "bullets": [
+          "Keep the squad near you for the buff to matter.",
+          "Save strikes for a real massed push.",
+          "Mark the next objective, not just enemies."
+        ]
+      }
+    ],
+    "related": [
+      "classes-and-loadouts",
+      "class-rifleman",
+      "class-light-machine-gunner"
+    ]
+  },
+  "class-rifleman": {
+    "kind": "Guide",
+    "number": "11",
+    "title": "Rifleman",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Battlefield role",
+    "image": "/images/gallipoli-weapon-detail.jpg",
+    "intro": "The Rifleman in Gallipoli: what the role does on the Ottoman Fronts, the loadout that fits, and where it helps the squad.",
+    "facts": [
+      [
+        "Role",
+        "Frontline rifleman"
+      ],
+      [
+        "Best with",
+        "Rifle"
+      ],
+      [
+        "Squad type",
+        "Infantry"
+      ],
+      [
+        "New player",
+        "Easy"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Role on the battlefield",
+        "paragraphs": [
+          "A man with a rifle who fights and takes objectives. The honest backbone of the line."
+        ]
+      },
+      {
+        "heading": "Best loadout",
+        "paragraphs": [
+          "A rifle and sidearm. Reliable at medium range, weak in a rushed close fight."
+        ]
+      },
+      {
+        "heading": "Squad fit",
+        "paragraphs": [
+          "Fills the capture area, clears short approaches and keeps specialists supplied with ammunition."
+        ]
+      },
+      {
+        "heading": "Is it good for new players?",
+        "paragraphs": [
+          "The easiest class to learn the game. Pick it for your first deployments."
+        ]
+      },
+      {
+        "heading": "Field tips",
+        "bullets": [
+          "Hold the objective, do not roam for kills.",
+          "Keep ammunition on hand for supports.",
+          "Use cover between shots; bolt-actions punish rush."
+        ]
+      }
+    ],
+    "related": [
+      "classes-and-loadouts",
+      "class-officer",
+      "class-light-machine-gunner"
+    ]
+  },
+  "class-light-machine-gunner": {
+    "kind": "Guide",
+    "number": "12",
+    "title": "Light Machine Gunner",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Battlefield role",
+    "image": "/images/gallipoli-weapon-detail.jpg",
+    "intro": "The Light Machine Gunner in Gallipoli: what the role does on the Ottoman Fronts, the loadout that fits, and where it helps the squad.",
+    "facts": [
+      [
+        "Role",
+        "Mobile suppression"
+      ],
+      [
+        "Best with",
+        "Light MG"
+      ],
+      [
+        "Squad type",
+        "Machine Gun"
+      ],
+      [
+        "New player",
+        "Medium"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Role on the battlefield",
+        "paragraphs": [
+          "Brings massive firepower while staying decently mobile. British Empire only."
+        ]
+      },
+      {
+        "heading": "Best loadout",
+        "paragraphs": [
+          "A light machine gun plus sidearm. Great for suppressive fire on the move."
+        ]
+      },
+      {
+        "heading": "Squad fit",
+        "paragraphs": [
+          "Suppresses defenders watching the beach, gully or town approach your squad needs."
+        ]
+      },
+      {
+        "heading": "Is it good for new players?",
+        "paragraphs": [
+          "Medium. Strong on the move, but ammo and positioning still matter."
+        ]
+      },
+      {
+        "heading": "Field tips",
+        "bullets": [
+          "Pre-sight a lane and hold it from cover.",
+          "Pair with a buddy so reloads stay safe.",
+          "Do not lone-wolf; you are a fire base."
+        ]
+      }
+    ],
+    "related": [
+      "classes-and-loadouts",
+      "class-officer",
+      "class-rifleman"
+    ]
+  },
+  "class-heavy-machine-gunner": {
+    "kind": "Guide",
+    "number": "13",
+    "title": "Heavy Machine Gunner",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Battlefield role",
+    "image": "/images/gallipoli-weapon-detail.jpg",
+    "intro": "The Heavy Machine Gunner in Gallipoli: what the role does on the Ottoman Fronts, the loadout that fits, and where it helps the squad.",
+    "facts": [
+      [
+        "Role",
+        "Emplaced fire"
+      ],
+      [
+        "Best with",
+        "Heavy MG"
+      ],
+      [
+        "Squad type",
+        "Machine Gun"
+      ],
+      [
+        "New player",
+        "Medium"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Role on the battlefield",
+        "paragraphs": [
+          "Brings even more firepower with static heavy machine gun placements that take time to set up."
+        ]
+      },
+      {
+        "heading": "Best loadout",
+        "paragraphs": [
+          "A heavy machine gun and sidearm. Devastating once emplaced, exposed while setting up."
+        ]
+      },
+      {
+        "heading": "Squad fit",
+        "paragraphs": [
+          "Locks down an approach from protected overwatch behind sandbags or an emplacement."
+        ]
+      },
+      {
+        "heading": "Is it good for new players?",
+        "paragraphs": [
+          "Medium. Rewarding if you like holding ground, punishing if caught in the open."
+        ]
+      },
+      {
+        "heading": "Field tips",
+        "bullets": [
+          "Pick the emplacement before the push starts.",
+          "Protect the gun while it is being built.",
+          "Cover a pre-sighted lane, not everything."
+        ]
+      }
+    ],
+    "related": [
+      "classes-and-loadouts",
+      "class-officer",
+      "class-rifleman"
+    ]
+  },
+  "class-sniper": {
+    "kind": "Guide",
+    "number": "14",
+    "title": "Sniper",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Battlefield role",
+    "image": "/images/gallipoli-weapon-detail.jpg",
+    "intro": "The Sniper in Gallipoli: what the role does on the Ottoman Fronts, the loadout that fits, and where it helps the squad.",
+    "facts": [
+      [
+        "Role",
+        "Long-range removal"
+      ],
+      [
+        "Best with",
+        "Scoped rifle"
+      ],
+      [
+        "Squad type",
+        "Scouting"
+      ],
+      [
+        "New player",
+        "Hard"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Role on the battlefield",
+        "paragraphs": [
+          "Engages important targets at long range: officers, engineers, machine gunners and exposed defenders."
+        ]
+      },
+      {
+        "heading": "Best loadout",
+        "paragraphs": [
+          "A scoped rifle and sidearm. One precise shot ends a push."
+        ]
+      },
+      {
+        "heading": "Squad fit",
+        "paragraphs": [
+          "Watches long sightlines and protects friendly engineers, medics and gunners."
+        ]
+      },
+      {
+        "heading": "Is it good for new players?",
+        "paragraphs": [
+          "Hard. Slots are limited and the role needs patience and positioning."
+        ]
+      },
+      {
+        "heading": "Field tips",
+        "bullets": [
+          "Hold a flank, not the objective.",
+          "Protect your own supports before hunting.",
+          "Slots are scarce; fill a gap if sniper is taken."
+        ]
+      }
+    ],
+    "related": [
+      "classes-and-loadouts",
+      "class-officer",
+      "class-rifleman"
+    ]
+  },
+  "class-engineer": {
+    "kind": "Guide",
+    "number": "15",
+    "title": "Engineer",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Battlefield role",
+    "image": "/images/gallipoli-weapon-detail.jpg",
+    "intro": "The Engineer in Gallipoli: what the role does on the Ottoman Fronts, the loadout that fits, and where it helps the squad.",
+    "facts": [
+      [
+        "Role",
+        "Build + sabotage"
+      ],
+      [
+        "Best with",
+        "Rifle / SMG"
+      ],
+      [
+        "Squad type",
+        "Support"
+      ],
+      [
+        "New player",
+        "Medium"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Role on the battlefield",
+        "paragraphs": [
+          "Equipped to place extra defensive gear or sabotage the enemy's. Builds the line."
+        ]
+      },
+      {
+        "heading": "Best loadout",
+        "paragraphs": [
+          "A rifle or SMG plus build tools. Useful at close to mid range."
+        ]
+      },
+      {
+        "heading": "Squad fit",
+        "paragraphs": [
+          "Cuts or bypasses wire, builds forward cover and completes Build to Secure tasks."
+        ]
+      },
+      {
+        "heading": "Is it good for new players?",
+        "paragraphs": [
+          "Medium. Satisfying if you like shaping the battlefield."
+        ]
+      },
+      {
+        "heading": "Field tips",
+        "bullets": [
+          "Build cover where the squad will fight.",
+          "Complete Build to Secure before the cap fills.",
+          "Use wire to funnel attackers into your lane."
+        ]
+      }
+    ],
+    "related": [
+      "classes-and-loadouts",
+      "class-officer",
+      "class-rifleman"
+    ]
+  },
+  "class-stretcher-bearer": {
+    "kind": "Guide",
+    "number": "16",
+    "title": "Stretcher Bearer",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Battlefield role",
+    "image": "/images/gallipoli-weapon-detail.jpg",
+    "intro": "The Stretcher Bearer in Gallipoli: what the role does on the Ottoman Fronts, the loadout that fits, and where it helps the squad.",
+    "facts": [
+      [
+        "Role",
+        "Revive + support"
+      ],
+      [
+        "Best with",
+        "Sidearm + kit"
+      ],
+      [
+        "Squad type",
+        "Support"
+      ],
+      [
+        "New player",
+        "Easy"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Role on the battlefield",
+        "paragraphs": [
+          "Revives downed soldiers and returns them to the fight. A real job, not just healing."
+        ]
+      },
+      {
+        "heading": "Best loadout",
+        "paragraphs": [
+          "A sidearm and a revive kit. Stay behind the line you are saving."
+        ]
+      },
+      {
+        "heading": "Squad fit",
+        "paragraphs": [
+          "Brings the first wave back from cover and keeps officers, engineers and gunners alive."
+        ]
+      },
+      {
+        "heading": "Is it good for new players?",
+        "paragraphs": [
+          "Good for new players who want to help without front-line pressure."
+        ]
+      },
+      {
+        "heading": "Field tips",
+        "bullets": [
+          "Crawl rescues are worth the risk only from cover.",
+          "Keep officers and gunners standing.",
+          "Do not revive in the open; wait for a lull."
+        ]
+      }
+    ],
+    "related": [
+      "classes-and-loadouts",
+      "class-officer",
+      "class-rifleman"
+    ]
+  },
+  "class-ammo-bearer": {
+    "kind": "Guide",
+    "number": "17",
+    "title": "Ammo Bearer",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Battlefield role",
+    "image": "/images/gallipoli-weapon-detail.jpg",
+    "intro": "The Ammo Bearer in Gallipoli: what the role does on the Ottoman Fronts, the loadout that fits, and where it helps the squad.",
+    "facts": [
+      [
+        "Role",
+        "Ammo supply"
+      ],
+      [
+        "Best with",
+        "Rifle + boxes"
+      ],
+      [
+        "Squad type",
+        "Support"
+      ],
+      [
+        "New player",
+        "Easy"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Role on the battlefield",
+        "paragraphs": [
+          "Carries extra ammo boxes and keeps the squad supplied through the fight."
+        ]
+      },
+      {
+        "heading": "Best loadout",
+        "paragraphs": [
+          "A rifle and ammo boxes. Stay near the players who burn rounds."
+        ]
+      },
+      {
+        "heading": "Squad fit",
+        "paragraphs": [
+          "Places ammo boxes or hands ammo directly so machine gunners and riflemen never run dry."
+        ]
+      },
+      {
+        "heading": "Is it good for new players?",
+        "paragraphs": [
+          "Good for new players who want a clear, helpful job."
+        ]
+      },
+      {
+        "heading": "Field tips",
+        "bullets": [
+          "Drop boxes where the squad holds.",
+          "Feed the machine gunner first.",
+          "Reload your own reserve between pushes."
+        ]
+      }
+    ],
+    "related": [
+      "classes-and-loadouts",
+      "class-officer",
+      "class-rifleman"
+    ]
+  },
+  "class-bomber": {
+    "kind": "Guide",
+    "number": "18",
+    "title": "Bomber",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Battlefield role",
+    "image": "/images/gallipoli-weapon-detail.jpg",
+    "intro": "The Bomber in Gallipoli: what the role does on the Ottoman Fronts, the loadout that fits, and where it helps the squad.",
+    "facts": [
+      [
+        "Role",
+        "Demolition"
+      ],
+      [
+        "Best with",
+        "Grenades + sidearm"
+      ],
+      [
+        "Squad type",
+        "Assault"
+      ],
+      [
+        "New player",
+        "Medium"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Role on the battlefield",
+        "paragraphs": [
+          "Uses explosives to clear trenches, dugouts and machine-gun nests before the squad enters."
+        ]
+      },
+      {
+        "heading": "Best loadout",
+        "paragraphs": [
+          "Grenades plus a sidearm. Brutal up close, light at range."
+        ]
+      },
+      {
+        "heading": "Squad fit",
+        "paragraphs": [
+          "Breaks up attackers bunched in trenches, buildings or wire breaches."
+        ]
+      },
+      {
+        "heading": "Is it good for new players?",
+        "paragraphs": [
+          "Medium. Strong in assault, but you must get close to matter."
+        ]
+      },
+      {
+        "heading": "Field tips",
+        "bullets": [
+          "Throw before the push, not after contact.",
+          "Pair with riflemen who follow the blast.",
+          "Watch your own splash; do not cook near friends."
+        ]
+      }
+    ],
+    "related": [
+      "classes-and-loadouts",
+      "class-officer",
+      "class-rifleman"
+    ]
+  },
+  "class-spotter": {
+    "kind": "Guide",
+    "number": "19",
+    "title": "Spotter",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Battlefield role",
+    "image": "/images/gallipoli-weapon-detail.jpg",
+    "intro": "The Spotter in Gallipoli: what the role does on the Ottoman Fronts, the loadout that fits, and where it helps the squad.",
+    "facts": [
+      [
+        "Role",
+        "Recon + mark"
+      ],
+      [
+        "Best with",
+        "Rifle + binoculars"
+      ],
+      [
+        "Squad type",
+        "Scouting"
+      ],
+      [
+        "New player",
+        "Medium"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Role on the battlefield",
+        "paragraphs": [
+          "Scouts the next sector, marks defenders and enables the Officer's support strikes."
+        ]
+      },
+      {
+        "heading": "Best loadout",
+        "paragraphs": [
+          "A rifle and binoculars. Info first, kills second."
+        ]
+      },
+      {
+        "heading": "Squad fit",
+        "paragraphs": [
+          "Feeds the squad sightlines and pings so the Officer's strikes land true."
+        ]
+      },
+      {
+        "heading": "Is it good for new players?",
+        "paragraphs": [
+          "Medium. Quiet but high-impact if you mark well."
+        ]
+      },
+      {
+        "heading": "Field tips",
+        "bullets": [
+          "Mark before the Officer calls in.",
+          "Hold a flank with sight of the objective.",
+          "Ping routes, not just contacts."
+        ]
+      }
+    ],
+    "related": [
+      "classes-and-loadouts",
+      "class-officer",
+      "class-rifleman"
+    ]
+  },
+  "map-anzac-cove": {
+    "kind": "Guide",
+    "number": "20",
+    "title": "Anzac Cove",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Theatre",
+    "image": "/images/gallipoli-ps-beach.jpg",
+    "intro": "Anzac Cove is a narrow beach backed by steep, broken ground.",
+    "facts": [
+      [
+        "Theatre",
+        "Anzac Cove"
+      ],
+      [
+        "Type",
+        "Dawn beach landing"
+      ],
+      [
+        "Attacker",
+        "Climb the ridges"
+      ],
+      [
+        "Defender",
+        "Hold the height"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Environment",
+        "paragraphs": [
+          "Anzac Cove is a narrow beach backed by steep, broken ground. The landing forces climb immediately into gullies and ridges rather than open sand."
+        ]
+      },
+      {
+        "heading": "Attacker priorities",
+        "paragraphs": [
+          "Land and push straight into the gullies; do not bunch on the sand.",
+          "Take the first ridge line, then use cover to break the defender's sightlines."
+        ],
+        "bullets": [
+          "Use gullies and shell holes, not the open beach.",
+          "Move in waves so one volley does not wipe the landing.",
+          "Secure a foothold before pushing inland."
+        ]
+      },
+      {
+        "heading": "Defender priorities",
+        "paragraphs": [
+          "Hold the ridge with overlapping fields of fire.",
+          "Funnel attackers into the kills lanes between gullies."
+        ],
+        "callout": "FIELD RULE / At Anzac Cove, the first ridge decides the match. Do not die on the sand."
+      },
+      {
+        "heading": "Attack and push route",
+        "paragraphs": [
+          "Approach in staggered waves, fan out the moment you hit the beach, and climb the nearest gully with your squad."
+        ]
+      }
+    ],
+    "related": [
+      "expedition-mode",
+      "map-v-beach",
+      "map-ctesiphon"
+    ]
+  },
+  "map-v-beach": {
+    "kind": "Guide",
+    "number": "21",
+    "title": "V Beach",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Theatre",
+    "image": "/images/gallipoli-ps-beach.jpg",
+    "intro": "V Beach is a flat, exposed landing covered by defenders on the heights.",
+    "facts": [
+      [
+        "Theatre",
+        "V Beach"
+      ],
+      [
+        "Type",
+        "Pinned beach"
+      ],
+      [
+        "Attacker",
+        "Use the Clyde"
+      ],
+      [
+        "Defender",
+        "Hold the heights"
+      ],
+      [
+        "Historic note",
+        "SS River Clyde"
+      ],
+      [
+        "First wave",
+        "200 landed, 21 through"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Environment",
+        "paragraphs": [
+          "V Beach is a flat, exposed landing covered by defenders on the heights. The historical SS River Clyde was beached as a makeshift pier for the first wave."
+        ]
+      },
+      {
+        "heading": "Attacker priorities",
+        "paragraphs": [
+          "Use the River Clyde and any cover as a breakwater; do not sprint the open sand.",
+          "Push in waves and dig in the moment you are off the ramp."
+        ],
+        "bullets": [
+          "Treat the beach as a kill zone, not a runway.",
+          "Follow the Clyde's shadow for what little cover exists.",
+          "Establish a beachhead before any inland move."
+        ]
+      },
+      {
+        "heading": "Defender priorities",
+        "paragraphs": [
+          "Hold the heights and overlap fire on the ramp and the sand.",
+          "Let the attackers pile up, then break the push with a counter-volley."
+        ],
+        "callout": "IMPORTANT / History is blunt here: of the first 200, only 21 reached the line. Survival is the first objective."
+      },
+      {
+        "heading": "Attack and push route",
+        "paragraphs": [
+          "Off the Clyde, move along its lee side, then crawl forward in bounds using smoke and the hull as cover."
+        ]
+      }
+    ],
+    "related": [
+      "expedition-mode",
+      "map-anzac-cove",
+      "map-ctesiphon"
+    ]
+  },
+  "map-ctesiphon": {
+    "kind": "Guide",
+    "number": "22",
+    "title": "Ctesiphon",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Theatre",
+    "image": "/images/gallipoli-ps-beach.jpg",
+    "intro": "Ctesiphon is open desert and settlement ground.",
+    "facts": [
+      [
+        "Theatre",
+        "Ctesiphon"
+      ],
+      [
+        "Type",
+        "Desert + town"
+      ],
+      [
+        "Attacker",
+        "Cross in dust"
+      ],
+      [
+        "Defender",
+        "Hold ruins"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Environment",
+        "paragraphs": [
+          "Ctesiphon is open desert and settlement ground. Dust and explosions cut visibility, and there is little hard cover away from ruins."
+        ]
+      },
+      {
+        "heading": "Attacker priorities",
+        "paragraphs": [
+          "Use dust and smoke to cross the open.",
+          "Hold a fall-back line so a counterattack does not wipe the push."
+        ],
+        "bullets": [
+          "Cross in dust, not in the clear.",
+          "Use ruins for hard cover.",
+          "Keep ammo bearers and stretcher bearers close."
+        ]
+      },
+      {
+        "heading": "Defender priorities",
+        "paragraphs": [
+          "Hold the ruins with overlapping fire.",
+          "Use the dust against the attackers by ambushing the crossing."
+        ],
+        "callout": "FIELD RULE / In the desert, the crossing is the fight. Own the dust, own the match."
+      },
+      {
+        "heading": "Attack and push route",
+        "paragraphs": [
+          "Advance from ruin to ruin, never across open ground in the open, and stage the next bound from cover."
+        ]
+      }
+    ],
+    "related": [
+      "expedition-mode",
+      "map-anzac-cove",
+      "map-v-beach"
+    ]
+  },
+  "map-kut-al-amara": {
+    "kind": "Guide",
+    "number": "23",
+    "title": "Kut al-Amara",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Theatre",
+    "image": "/images/gallipoli-ps-beach.jpg",
+    "intro": "Kut is close, built-up fighting.",
+    "facts": [
+      [
+        "Theatre",
+        "Kut al-Amara"
+      ],
+      [
+        "Type",
+        "Urban close fight"
+      ],
+      [
+        "Attacker",
+        "Clear corners"
+      ],
+      [
+        "Defender",
+        "Hold strongpoints"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Environment",
+        "paragraphs": [
+          "Kut is close, built-up fighting. Streets funnel movement and roofs give commanding views of the approaches."
+        ]
+      },
+      {
+        "heading": "Attacker priorities",
+        "paragraphs": [
+          "Clear corners and roofs before pushing a street.",
+          "Use bombers and engineers to open the strongpoints."
+        ],
+        "bullets": [
+          "Stack into a street, do not string out.",
+          "Clear rooftops so your push is not watched.",
+          "Use explosives on dug-in defenders."
+        ]
+      },
+      {
+        "heading": "Defender priorities",
+        "paragraphs": [
+          "Hold the strongpoints and let attackers bleed in the alleys.",
+          "Pre-sight doorways and the street bends."
+        ],
+        "callout": "FIELD RULE / In Kut, the alley is the objective. Control the corners, control the block."
+      },
+      {
+        "heading": "Attack and push route",
+        "paragraphs": [
+          "Move building to building, clear each room, and use smoke to cross the exposed street bends."
+        ]
+      }
+    ],
+    "related": [
+      "expedition-mode",
+      "map-anzac-cove",
+      "map-v-beach"
+    ]
+  },
+  "map-suez-canal": {
+    "kind": "Guide",
+    "number": "24",
+    "title": "Suez Canal",
+    "kicker": "BATTLEFIELD ROLE",
+    "status": "Partial",
+    "readTime": "7 min read",
+    "tag": "Theatre",
+    "image": "/images/gallipoli-ps-beach.jpg",
+    "intro": "The Canal is a man-made line: banks, docks and long sightlines.",
+    "facts": [
+      [
+        "Theatre",
+        "Suez Canal"
+      ],
+      [
+        "Type",
+        "Engineered front"
+      ],
+      [
+        "Attacker",
+        "Force a crossing"
+      ],
+      [
+        "Defender",
+        "Hold the banks"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Environment",
+        "paragraphs": [
+          "The Canal is a man-made line: banks, docks and long sightlines. The water cuts the field and the crossing is the fight."
+        ]
+      },
+      {
+        "heading": "Attacker priorities",
+        "paragraphs": [
+          "Take the docks and use the banks as cover.",
+          "Force a crossing where the defender is thin, not where they wait."
+        ],
+        "bullets": [
+          "Hold the near bank before the crossing.",
+          "Use smoke to blind the far side.",
+          "Keep engineers ready to build the bridgehead."
+        ]
+      },
+      {
+        "heading": "Defender priorities",
+        "paragraphs": [
+          "Hold both banks where you can and overlap fire on the crossing.",
+          "Let the attackers mass at the water, then break them."
+        ],
+        "callout": "IMPORTANT / The crossing is the whole match. Whoever owns the bank owns the Canal."
+      },
+      {
+        "heading": "Attack and push route",
+        "paragraphs": [
+          "Stage on the near bank, smoke the crossing, then push the bridgehead with engineers and supports in the lead."
+        ]
+      }
+    ],
+    "related": [
+      "expedition-mode",
+      "map-anzac-cove",
+      "map-v-beach"
+    ]
+  }
+,
+
   'beginner-guide': {
     kind: 'Guide', number: '01', title: "Beginner's Guide", kicker: 'FIRST DEPLOYMENT', status: 'Partial', readTime: '8 min read', tag: 'Start here',
     image: '/images/gallipoli-ps-beach.jpg',
@@ -400,7 +1571,7 @@ export const articlePages = {
       { heading: 'Your first three minutes', paragraphs: ['Gallipoli is built around moving a line forward, not simply collecting eliminations. At the start of a round, find your squad, understand the current objective and decide which route gives your team the safest next few metres.', 'Treat the battlefield as a sequence of problems: reach the objective, establish a foothold, then secure it while the opposing side tries to reset the line.'], bullets: ['Spawn with your squad whenever possible.', 'Read the objective state before sprinting into the open.', 'Use cover and the terrain to make the next push easier.'] },
       { heading: 'What makes a useful teammate', paragraphs: ['A useful player does not have to top the scoreboard. Staying with the squad, choosing a class that fills a gap and communicating the direction of pressure creates more value than taking an isolated fight.'], callout: 'FIELD RULE / Momentum is a resource. A quiet, coordinated push often beats a loud solo charge.' },
       { heading: 'What is already confirmed', paragraphs: ['Gallipoli is built around 25v25 objective battles, 10 historical classes, squads, crossplay and more than 50 authentic weapons and equipment options. Single-player support and AI bots are also part of the current game brief.'], callout: 'IMPORTANT / Controls, final map callouts and launch-day tactics still require the live build.' },
-    ], related: ['classes-and-loadouts', 'expedition-mode', 'weapons-and-progression'],
+    ], related: ['classes-and-loadouts', 'expedition-mode', 'weapons-and-progression', 'controls-and-aiming'],
   },
   'classes-and-loadouts': {
     kind: 'Guide', number: '02', title: 'Classes & Loadouts', kicker: 'BATTLEFIELD ROLE', status: 'Partial', readTime: '6 min read', tag: '10 classes',
@@ -411,7 +1582,7 @@ export const articlePages = {
       { heading: 'Choose a job before a weapon', paragraphs: ['The official pages confirm ten specialized historical classes. Published examples include the Officer, Heavy Machine Gunner, Sniper and Stretcher Bearer, each with a distinct squad contribution.'], bullets: ['Who creates pressure on the objective?', 'Who helps the squad move or recover?', 'Who can cover the next angle while the team secures?'] },
       { heading: 'Read the squad before locking in', paragraphs: ['A good class selection responds to the current match. If your squad is already heavy on assault, a support or information role can be more valuable than another identical loadout.'], callout: 'FIELD RULE / Fill the gap you can see, not the role you picked five minutes ago.' },
       { heading: 'Progression and squad fit', paragraphs: ['The official progression brief says available classes, weapons and tools are unlocked from the first launch; goals add rewards rather than gate the core kit. Squad type still matters because it changes role slots and gives the Officer different off-map support.'] },
-    ], related: ['beginner-guide', 'weapons-and-progression', 'expedition-mode'],
+    ], related: ['beginner-guide', 'weapons-and-progression', 'expedition-mode', 'class-officer', 'class-rifleman', 'class-light-machine-gunner', 'class-heavy-machine-gunner', 'class-sniper', 'class-engineer', 'class-stretcher-bearer', 'class-ammo-bearer', 'class-bomber', 'class-spotter'],
   },
   'expedition-mode': {
     kind: 'Mode Guide', number: '03', title: 'Expedition Mode', kicker: 'GAME MODE', status: 'Partial', readTime: '6 min read', tag: 'Capture · Secure',
@@ -422,7 +1593,7 @@ export const articlePages = {
       { heading: 'Capture is only the first step', paragraphs: ['The official Expedition explanation divides the battlefield into sectors between the attacker and defender spawns. Each sector has two objectives, and the attacking side must take sectors in order toward the defenders. Objectives are randomized to a degree, so the push is not a memorized script.'], bullets: ['Arrive with enough players to create a foothold.', 'Keep an exit route or fallback position in mind.', 'Treat the secure phase as a new fight, not a victory screen.'] },
       { heading: 'Momentum is the match clock', paragraphs: ['Attackers need to keep momentum while completing objectives; defenders want to slow the advance and exhaust that pressure. The official store brief also describes one-shot-one-kill PvP and objective battles, so survival and coordination are part of the same loop.'] },
       { heading: 'Terrain changes the answer', paragraphs: ['Beach landings, trenches, desert approaches and city fights will not reward the same pace. The official map trail already names Anzac Cove, Cape Helles, Ctesiphon and Kut Al Amara; use those terrain identities to decide when speed, cover or patience is the better tool.'] },
-    ], related: ['beginner-guide', 'classes-and-loadouts', 'weapons-and-progression'],
+    ], related: ['beginner-guide', 'classes-and-loadouts', 'weapons-and-progression', 'map-anzac-cove', 'map-v-beach', 'map-ctesiphon', 'map-kut-al-amara', 'map-suez-canal'],
   },
   'weapons-and-progression': {
     kind: 'Arsenal Guide', number: '04', title: 'Weapons & Progression', kicker: 'ARSENAL', status: 'Partial', readTime: '7 min read', tag: '50+ items',
@@ -433,6 +1604,46 @@ export const articlePages = {
       { heading: 'Start with handling, not rarity', paragraphs: ['The official headline confirms more than 50 weapons and equipment options from the British and Ottoman arsenals. The published gunplay brief adds weight, drag, sway, suppression, deeper damage calculations and bullet drop, so each entry should be read as a handling profile rather than a simple tier list.'] },
       { heading: 'Build for the ground in front of you', paragraphs: ['A weapon that feels right in a trench may be a poor fit for a long approach. Choose your kit by the terrain in front of you: close quarters, open ground, defensive holds or objective pushes.'], callout: 'FIELD RULE / The best weapon is the one that solves the next battlefield problem.' },
       { heading: 'Progression notes', paragraphs: ['The official progression brief says all available classes, weapons and tools are unlocked when you launch. Goals add rewards on top of that starting kit, while experience improves aim, handling and reload performance as you become familiar with a weapon. The complete reward table is not yet published.'] },
+
+      {
+        'heading': 'Weapon categories',
+        'paragraphs': [
+          'Gallipoli ships more than 50 authentic British and Ottoman weapons across rifles, sniper rifles, sidearms, light machine guns, heavy machine guns, grenades and bayonet melee.'
+        ],
+        'bullets': [
+          'Rifles and sniper rifles reward patient, aimed fire.',
+          'Sidearms cover the gap when a primary is empty.',
+          'Light and heavy machine guns hold lanes and suppress.',
+          'Grenades and bayonets solve close, brutal fights.'
+        ]
+      },
+      {
+        'heading': 'How handling feels',
+        'paragraphs': [
+          'Weapons feel heavy. Many reload in stages or one round at a time - revolvers, bolt-actions and some guns only chamber a single shot before you work the action.',
+          'You must release the safety before firing. Weapons sway, bullets drop over distance, and body zones change damage. Under suppression your accuracy drops.'
+        ],
+        'callout': 'FIELD RULE / There is no universal tier-zero weapon. Read the ground, then pick the kit.'
+      },
+      {
+        'heading': 'Progression and prestige',
+        'paragraphs': [
+          'Every weapon levels up. At levels 5, 15 and 20 you gain perks - faster reload, faster draw, steadier aim. At level 20 a weapon can prestige: you earn a medal and icon, but the level and earned perks reset.',
+          'Match the weapon to the squad gap, not to a fixed tier list. Rifles suit balanced riflemen, snipers own long sightlines, machine gunners lock lanes, engineers push close.'
+        ]
+      },
+      {
+        'heading': 'Situational tier guide',
+        'paragraphs': [
+          'Group weapons by scenario rather than one damage ranking, because final numbers are still pre-release.'
+        ],
+        'bullets': [
+          'S - open ground where a rifleman or sniper controls the lane.',
+          'A - defensive holds where a machine gun suppresses the approach.',
+          'B - tight trench or building fights where a sidearm and bayonet decide the push.'
+        ],
+        'callout': 'IMPORTANT / This ranking is based on handling and role, not verified damage figures.'
+      },
     ], related: ['classes-and-loadouts', 'expedition-mode', 'beginner-guide'],
   },
   'release-date': {
